@@ -38,17 +38,17 @@ These observations are consistent with the seasonality expected from the tourism
 
 ## Analytical Approach
 
-Two time-series forecasting methods were evaluated: Holt-Winters Exponential Smoothing and Seasonal ARIMA (SARIMA). Their performance was compared against a Seasonal Naive benchmark, which uses passenger traffic from the corresponding month of the previous year.
+Two time-series forecasting methods were evaluated: Holt-Winters Exponential Smoothing and Seasonal ARIMA (SARIMA). A simple baseline forecast was used for comparison, assuming that each month would have the same passenger volume as the corresponding month of the previous year.
 
 For the Holt-Winters model, multiple historical training windows were evaluated to determine which training period produced the most reliable forecasts. Starting the training window in 2019 produced the strongest overall performance and was therefore selected for model development.
 
 The same training period was then used for SARIMA, allowing a direct comparison between the two forecasting approaches.
 
-Forecasting accuracy was assessed using Mean Absolute Percentage Error (MAPE), with model selection based on both forecast accuracy and improvement relative to the benchmark.
+Model performance was evaluated using Mean Absolute Percentage Error (MAPE), a metric that measures how close forecasts are to actual passenger volumes. The final model was selected based on its ability to produce more accurate forecasts than the baseline approach.
 
-## Final Holt-Winters Forecast
+## Holt-Winters Forecast
 
-The evaluation showed that including a trend component did not consistently improve forecasting performance. As a result, the final Holt-Winters model retained a multiplicative seasonal structure without a trend component, as this specification consistently outperformed both the trend-enhanced alternative and the Seasonal Naive benchmark.
+Several Holt-Winters model variations were tested. Although some versions included a trend component, this did not consistently improve forecast accuracy. The best-performing model was the version without a trend component, which delivered more accurate forecasts than both the alternative Holt-Winters specifications and the baseline forecast.
 
 <p align="center">
   <img src="images/HW_forecast_using_best_window_(2019+)_no_trend.png" width="1000" height="1000">
@@ -56,15 +56,15 @@ The evaluation showed that including a trend component did not consistently impr
 
 ## Why SARIMA Was Considered
 
-Although the final Holt-Winters model outperformed the Seasonal Naive benchmark, residual diagnostics indicated that some autocorrelation remained unexplained. This suggested that additional predictive information was still present in the data.
+Although the final Holt-Winters model outperformed the baseline forecast, residual diagnostics showed that some patterns still remained in the forecast errors. This suggested that additional information was still present in the historical data and could potentially improve forecast accuracy.
 
-To address this limitation, several SARIMA specifications were evaluated, as SARIMA is specifically designed to model relationships between current and past observations.
+To explore this opportunity, several SARIMA specifications were evaluated. Unlike Holt-Winters, SARIMA can explicitly model relationships between past and current passenger volumes, making it well suited for capturing more complex demand patterns.
 
 ---
 
 ### Model Comparison
 
-The final SARIMA model was then compared with the final Holt-Winters model and the Seasonal Naive benchmark on the 2025 test period. The results are shown below.
+The final SARIMA model was then compared with the final Holt-Winters model and the baseline forecast on the 2025 test period. The results are shown below.
 
 | Model | MAPE |
 |---------|---------:|
@@ -72,9 +72,9 @@ The final SARIMA model was then compared with the final Holt-Winters model and t
 | Holt-Winters | 4.96% |
 | SARIMA(1,1,0)(1,1,0,12) | 3.40% |
 
-SARIMA achieved the lowest forecasting error on the 2025 test period, reducing MAPE by approximately 31% relative to Holt-Winters and by 50% relative to the Seasonal Naive benchmark.
+SARIMA achieved the lowest forecasting error on the 2025 test period, reducing MAPE by approximately 31% relative to Holt-Winters and by 50% relative to the baseline forecast.
 
-The combination of lower forecasting error and the absence of significant residual autocorrelation indicates that SARIMA was better able to explain the historical passenger traffic patterns, resulting in more accurate forecasts.
+SARIMA achieved the lowest forecasting error of all models tested. Furthermore, diagnostic tests confirmed that no significant autocorrelation remained in the residuals, indicating that the model successfully captured the key patterns and relationships present in the historical data.
 
 ---
 
