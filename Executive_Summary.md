@@ -10,7 +10,7 @@
 | Dataset | Monthly Passenger Traffic (Jan 2019- Sep 2026) |
 | Airport | Athens International Airport (AIA) |
 | Models Evaluated | Holt-Winters, SARIMA |
-| Benchmark | Seasonal Naive |
+| Benchmark | Baseline Forecast (Previous Year's Same Month) |
 | Final Holt-Winters Specification | Multiplicative Seasonality, No Trend |
 | Final SARIMA Specification | SARIMA(1,1,0)(1,1,0,12) |
 | Forecast Training Data | Jan 2019 - Sep 2026 |
@@ -74,7 +74,7 @@ The final SARIMA model was then compared with the final Holt-Winters model and t
 
 SARIMA achieved the lowest forecasting error on the 2025 test period, reducing MAPE by approximately 31% relative to Holt-Winters and by 50% relative to the baseline forecast.
 
-SARIMA achieved the lowest forecasting error of all models tested. Furthermore, diagnostic tests confirmed that no significant autocorrelation remained in the residuals, indicating that the model successfully captured the key patterns and relationships present in the historical data.
+In addition, diagnostic tests confirmed that no significant autocorrelation remained in the residuals, indicating that the model had successfully captured the key patterns present in the historical data.
 
 ---
 
