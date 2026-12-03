@@ -38,7 +38,7 @@ These observations are consistent with the seasonality expected from the tourism
 
 ## Analytical Approach
 
-Two time-series forecasting methods were evaluated: Holt-Winters Exponential Smoothing and Seasonal ARIMA (SARIMA). A simple baseline forecast was used for comparison, assuming that each month would have the same passenger volume as the corresponding month of the previous year.
+Two time-series forecasting methods were evaluated: **Holt-Winters Exponential Smoothing** and **Seasonal ARIMA (SARIMA)**. A simple baseline forecast was used for comparison, assuming that each month would have the same passenger volume as the corresponding month of the previous year.
 
 For the Holt-Winters model, multiple historical training windows were evaluated to determine which training period produced the most reliable forecasts. Starting the training window in 2019 produced the strongest overall performance and was therefore selected for model development.
 
@@ -56,9 +56,9 @@ Several Holt-Winters model variations were tested. Although some versions includ
 
 ## Why SARIMA Was Considered
 
-Although the final Holt-Winters model outperformed the baseline forecast, residual diagnostics showed that some patterns still remained in the forecast errors. This suggested that additional information was still present in the historical data and could potentially improve forecast accuracy.
+Although the final Holt-Winters model outperformed the baseline forecast, residual diagnostics revealed significant autocorrelation in the forecast errors. This indicated that some temporal dependencies present in the passenger traffic series had not been fully captured by the model.
 
-To explore this opportunity, several SARIMA specifications were evaluated. Unlike Holt-Winters, SARIMA can explicitly model relationships between past and current passenger volumes, making it well suited for capturing more complex demand patterns.
+To investigate whether these remaining dependencies could be better explained, several SARIMA specifications were evaluated. By explicitly modelling autocorrelation, SARIMA has the ability to capture patterns that may remain unexplained by Holt-Winters.
 
 ---
 
@@ -66,7 +66,7 @@ To explore this opportunity, several SARIMA specifications were evaluated. Unlik
 
 The final SARIMA model was then compared with the final Holt-Winters model and the baseline forecast on the 2025 test period. The results are shown below.
 
-| Model | MAPE |
+| Model | Forecasting error (MAPE) |
 |---------|---------:|
 | Seasonal Naive | 6.84% |
 | Holt-Winters | 4.96% |
@@ -115,8 +115,6 @@ Future actual passenger traffic data will provide an opportunity to evaluate how
 
 ## Limitations
 
-This analysis is based exclusively on historical passenger traffic data.
-
-As a result, the forecasts do not explicitly incorporate external demand drivers such as economic growth, tourism demand, airline capacity, route development and fuel prices.
+This analysis is based exclusively on historical passenger traffic data. As a result, the forecasts do not explicitly incorporate external demand drivers such as economic growth, tourism demand, airline capacity, route development and fuel prices.
 
 For longer forecasting horizons, incorporating these factors could further improve forecast accuracy.
