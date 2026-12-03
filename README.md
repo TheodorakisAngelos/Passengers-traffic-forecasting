@@ -442,6 +442,6 @@ As actual passenger traffic data become available, forecast performance can be a
 - Including a trend component reduced forecasting performance in most validation windows.
 - The seasonality-only Holt-Winters model consistently outperformed the Seasonal Naive benchmark.
 - Residual diagnostics revealed unexplained autocorrelation in the Holt-Winters forecast errors, suggesting that some temporal dependencies remained unmodelled.
-- SARIMA(1,1,0)(1,1,0,12) achieved the lowest forecasting error, with a MAPE of 3.40% on the 2025 test period.
+- SARIMA (1,1,0) (1,1,0,12) achieved the lowest forecasting error, with a MAPE of 3.40% on the 2025 test period.
 - Residual diagnostics indicated that the final SARIMA model successfully captured the remaining predictable structure in the series.
 - Forecasts suggest continued passenger growth through September 2027 while preserving the strong seasonal patterns historically observed at Athens International Airport.
