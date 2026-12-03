@@ -109,7 +109,7 @@ Finally, the table below compares the passenger traffic forecasts produced by th
 
 Although both models produced very similar forecasts, SARIMA consistently projected slightly higher passenger volumes. 
 
-As discussed previously, SARIMA was selected as the preferred forecasting approach based on its superior validation performance (MAPE: 3.40% vs 4.96%).
+As discussed previously, SARIMA was selected as the preferred forecasting approach based on its superior validation performance (MAPE: 3.40% vs 4.96%) and its ability to capture temporal dependencies that remained unexplained by the Holt-Winters model.
 
 Future actual passenger traffic data will provide an opportunity to evaluate how well these forecasts perform in practice and to compare forecasted values against actual airport demand.
 
