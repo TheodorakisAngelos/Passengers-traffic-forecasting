@@ -74,7 +74,7 @@ The final SARIMA model was then compared with the final Holt-Winters model and t
 
 SARIMA achieved the lowest forecasting error on the 2025 test period, reducing MAPE by approximately 31% relative to Holt-Winters and by 50% relative to the baseline forecast.
 
-In addition, diagnostic tests confirmed that no significant autocorrelation remained in the residuals, indicating that the model had successfully captured the key patterns present in the historical data.
+In addition, diagnostic tests confirmed that no significant autocorrelation remained in the residuals, indicating that SARIMA successfully captured temporal patterns that had not been fully explained by the Holt-Winters model.
 
 ---
 
