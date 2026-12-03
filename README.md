@@ -38,7 +38,7 @@
 | Models Evaluated | Holt-Winters, SARIMA |
 | Benchmark | Seasonal Naive |
 | Final Holt-Winters Specification | Multiplicative Seasonality, No Trend |
-| Final SARIMA Specification | SARIMA(1,1,0)(1,1,0,12) |
+| Final SARIMA Specification | SARIMA (1,1,0) (1,1,0,12) |
 | Forecast Training Data | Jan 2019 - Sep 2026 |
 
     
@@ -331,7 +331,7 @@ This specification assumes that passenger traffic depends both on recent monthly
 
 ### Estimated Parameters
 
-After fitting the selected SARIMA(1,1,0)(1,1,0,12) model to the training data, the following parameter estimates were obtained:
+After fitting the selected SARIMA (1,1,0) (1,1,0,12) model to the training data, the following parameter estimates were obtained:
 
 | Parameter | Estimate | p-value |
 |-----------|-----------|-----------|
@@ -386,7 +386,7 @@ The combination of lower forecasting error and the absence of significant residu
 
 ## Final SARIMA Forecast
 
-The final SARIMA(1,1,0)(1,1,0,12) model was fitted using all available historical observations and used to generate a 12-month forecast covering October 2026 through September 2027.
+The final SARIMA (1,1,0) (1,1,0,12) model was fitted using all available historical observations and used to generate a 12-month forecast covering October 2026 through September 2027.
 
 <p align="center">
   <img src="images/SARIMA_pax_forecast_with_CI.png" width="1000" height="1000">
