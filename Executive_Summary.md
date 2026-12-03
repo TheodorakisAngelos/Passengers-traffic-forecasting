@@ -38,7 +38,9 @@ These observations are consistent with the seasonality expected from the tourism
 
 ## Analytical Approach
 
-Two time-series forecasting methods were evaluated: **Holt-Winters Exponential Smoothing** and **Seasonal ARIMA (SARIMA)**. A simple baseline forecast was used for comparison, assuming that each month would have the same passenger volume as the corresponding month of the previous year.
+Two time-series forecasting methods were evaluated: **Holt-Winters Exponential Smoothing** and **Seasonal ARIMA (SARIMA)**. 
+
+A simple baseline forecast was used for comparison, assuming that each month would have the same passenger volume as the corresponding month of the previous year.
 
 For the Holt-Winters model, multiple historical training windows were evaluated to determine which training period produced the most reliable forecasts. Starting the training window in 2019 produced the strongest overall performance and was therefore selected for model development.
 
@@ -111,7 +113,7 @@ Although both models produced very similar forecasts, SARIMA consistently projec
 
 As discussed previously, SARIMA was selected as the preferred forecasting approach based on its superior validation performance (MAPE: 3.40% vs 4.96%) and its ability to capture temporal dependencies that remained unexplained by the Holt-Winters model.
 
-Future actual passenger traffic data will provide an opportunity to evaluate how well these forecasts perform in practice and to compare forecasted values against actual airport demand.
+Future actual passenger traffic data will provide an opportunity to evaluate how well these forecasts perform in practice and to compare forecasted values against actual passenger traffic.
 
 ## Limitations
 
